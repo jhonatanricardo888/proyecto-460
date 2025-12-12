@@ -1,22 +1,27 @@
 import { useState, useEffect } from 'react'
 import './Banner.css'
-import banner1 from '../assets/banners/imagen1.jpg'
-import banner2 from '../assets/banners/imagen2.jpg'
-import banner3 from '../assets/banners/imagen3.jpg'
+import car1 from '../assets/banners/car1.jpg'
+import car2 from '../assets/banners/car2.jpg'
+import car3 from '../assets/banners/car3.jpg'
+import car4 from '../assets/banners/car4.jpg'
+import car5 from '../assets/banners/car5.jpg'
+import car6 from '../assets/banners/car6.jpg'
+import car7 from '../assets/banners/car7.jpg'
 
 interface BannerProps {
-  title: string
-  subtitle: string
+  title?: string
+  subtitle?: string
   cta?: {
     text: string
     onClick: () => void
   }
 }
 
-export default function Banner({ title, subtitle, cta }: BannerProps) {
+export default function Banner(props: BannerProps) {
+  void props // props kept for API compatibility; currently not used because banner shows only images
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
 
-  const bannerImages = [banner1, banner2, banner3]
+  const bannerImages = [car1, car2, car3, car4, car5, car6, car7]
 
   useEffect(() => {
     const timer = setInterval(() => {
@@ -35,15 +40,6 @@ export default function Banner({ title, subtitle, cta }: BannerProps) {
       }}
     >
       <div className="banner-overlay"></div>
-      <div className="banner-content">
-        <h1 className="banner-title">{title}</h1>
-        <p className="banner-subtitle">{subtitle}</p>
-        {cta && (
-          <button className="banner-cta" onClick={cta.onClick}>
-            {cta.text} →
-          </button>
-        )}
-      </div>
       <div className="banner-dots">
         {bannerImages.map((_, index) => (
           <button

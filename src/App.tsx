@@ -11,6 +11,7 @@ import Contact from './pages/Contact'
 import ViewData from './pages/ViewData'
 import Instruments from './pages/Instruments'
 import Fashion from './pages/Fashion'
+import Anillos from './pages/Anillos'
 import './App.css'
 
 // Context para tema y idioma
@@ -57,6 +58,7 @@ function App() {
                 <Route path="/contact" element={<Contact />} />
                 <Route path="/instruments" element={<Instruments />} />
                 <Route path="/fashion" element={<Fashion />} />
+                <Route path="/category/anillos" element={<Anillos />} />
               </Routes>
             </main>
             <Footer />

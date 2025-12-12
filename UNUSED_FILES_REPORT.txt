@@ -1,0 +1,8 @@
+Candidate unused files identified (not referenced in code):
+
+src/assets/banners/imagen1.jpg
+src/assets/banners/imagen2.jpg
+src/assets/banners/imagen3.jpg
+src/assets/banners/INSTRUCCIONES.txt
+
+Action: these files appear only in the INSTRUCCIONES or are not referenced by project files. If you confirm, I will permanently delete them from the repository. If you want me to keep any, tell me which ones.

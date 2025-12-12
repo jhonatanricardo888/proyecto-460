@@ -1,0 +1,21 @@
+DELIVERY INSTRUCTIONS & GITHUB LINK
+
+1) Create a GitHub repository (public or private) and push this project to it. Example commands (PowerShell):
+
+   cd D:\460\front\inf460-proyecto
+   git init
+   git add .
+   git commit -m "Initial HONOMI project"
+   git branch -M main
+   git remote add origin https://github.com/<your-username>/<repo-name>.git
+   git push -u origin main
+
+2) After the push completes, copy the repository URL and paste it below.
+
+GITHUB REPOSITORY URL: 
+
+(Replace the line above with the actual URL and save this file.)
+
+Notes:
+- If you want, I can prepare the push commit for you, but I need permissions to your GitHub or you can run the commands locally and then paste the link here.
+- Once you paste the link in this file I can finalize the delivery checklist.

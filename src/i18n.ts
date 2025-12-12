@@ -15,6 +15,17 @@ const resources = {
         language: 'Idioma',
         theme: 'Tema'
       },
+      categories: {
+        aros: 'Aros',
+        brazaletes: 'Brazaletes',
+        gargantillas: 'Gargantillas',
+        anillos: 'Anillos',
+        lentes: 'Lentes',
+        bolsos_billeteras: 'Bolsos y Billeteras',
+        ninas: 'Niñas',
+        sale: 'Sale',
+        otros: 'Otros'
+      },
       // Home
       home: {
         title: 'Bienvenido a MetalRock Store',
@@ -81,6 +92,17 @@ const resources = {
         contact: 'Contact',
         language: 'Language',
         theme: 'Theme'
+      },
+      categories: {
+        aros: 'Earrings',
+        brazaletes: 'Bracelets',
+        gargantillas: 'Necklaces',
+        anillos: 'Rings',
+        lentes: 'Glasses',
+        bolsos_billeteras: 'Bags & Wallets',
+        ninas: 'Girls',
+        sale: 'Sale',
+        otros: 'Other'
       },
       // Home
       home: {

@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useTranslation } from 'react-i18next'
-import i18n from '../i18n'
 import { useTheme } from '../App'
 import './Navigation.css'
+import logo from '../assets/banners/logo (2).png'
 
 export default function Navigation() {
-  const { t } = useTranslation()
+  const { t, i18n } = useTranslation()
   const { theme, toggleTheme } = useTheme()
   const [menuOpen, setMenuOpen] = useState(false)
 
@@ -22,10 +22,6 @@ export default function Navigation() {
   return (
     <nav className="navbar">
       <div className="nav-container">
-        <Link to="/" className="nav-logo" onClick={closeMenu}>
-          🎸 MetalRock Store
-        </Link>
-
         <button
           className={`hamburger ${menuOpen ? 'active' : ''}`}
           onClick={() => setMenuOpen(!menuOpen)}
@@ -40,48 +36,77 @@ export default function Navigation() {
           <Link to="/" className="nav-link" onClick={closeMenu}>
             {t('nav.home')}
           </Link>
-          <Link to="/services" className="nav-link" onClick={closeMenu}>
-            {t('nav.services')}
+          <Link to="/category/aros" className="nav-link" onClick={closeMenu}>
+            {t('categories.aros', 'AROS')}
           </Link>
-          <Link to="/instruments" className="nav-link" onClick={closeMenu}>
-            {t('nav.instruments')}
+          <Link to="/category/brazaletes" className="nav-link" onClick={closeMenu}>
+            {t('categories.brazaletes', 'BRAZALETES')}
           </Link>
-          <Link to="/fashion" className="nav-link" onClick={closeMenu}>
-            {t('nav.fashion')}
+          <Link to="/category/gargantillas" className="nav-link" onClick={closeMenu}>
+            {t('categories.gargantillas', 'GARGANTILLAS')}
           </Link>
-          <Link to="/form" className="nav-link" onClick={closeMenu}>
-            {t('nav.form')}
+          <Link to="/category/anillos" className="nav-link" onClick={closeMenu}>
+            {t('categories.anillos', 'ANILLOS')}
           </Link>
-          <Link to="/view-data" className="nav-link" onClick={closeMenu}>
-            {t('nav.contact')}
+          <Link to="/category/lentes" className="nav-link" onClick={closeMenu}>
+            {t('categories.lentes', 'LENTES')}
+          </Link>
+          <Link to="/category/bolsos-billeteras" className="nav-link" onClick={closeMenu}>
+            {t('categories.bolsos_billeteras', 'BOLSOS Y BILLETERAS')}
+          </Link>
+          <Link to="/category/ninas" className="nav-link" onClick={closeMenu}>
+            {t('categories.ninas', 'NIÑAS')}
+          </Link>
+          <Link to="/sale" className="nav-link" onClick={closeMenu}>
+            {t('categories.sale', 'SALE')}
+          </Link>
+          <Link to="/otros" className="nav-link" onClick={closeMenu}>
+            {t('categories.otros', 'OTROS')}
+          </Link>
+          <Link to="/search" className="nav-link nav-icon" onClick={closeMenu} aria-label="Buscar">
+            🔍
+          </Link>
+          <Link to="/profile" className="nav-link nav-icon" onClick={closeMenu} aria-label="Perfil">
+            👤
+          </Link>
+          <Link to="/cart" className="nav-link nav-icon" onClick={closeMenu} aria-label="Carrito">
+            🛍️
+          </Link>
+          <Link to="/favorites" className="nav-link nav-icon" onClick={closeMenu} aria-label="Favoritos">
+            ❤️
           </Link>
 
-          <div className="nav-controls">
+        </div>
+
+        <div className="nav-controls">
+          <button
+            className="theme-toggle"
+            onClick={toggleTheme}
+            title="Toggle theme"
+            aria-label="Toggle theme"
+          >
+            {theme === 'light' ? '🌙' : '☀️'}
+          </button>
+
+          <div className="language-selector">
             <button
-              className="theme-toggle"
-              onClick={toggleTheme}
-              title="Toggle theme"
-              aria-label="Toggle theme"
+              className={`lang-btn ${i18n.language === 'es' ? 'active' : ''}`}
+              onClick={() => handleLanguageChange('es')}
             >
-              {theme === 'light' ? '🌙' : '☀️'}
+              ES
             </button>
-
-            <div className="language-selector">
-              <button
-                className={`lang-btn ${i18n.language === 'es' ? 'active' : ''}`}
-                onClick={() => handleLanguageChange('es')}
-              >
-                ES
-              </button>
-              <button
-                className={`lang-btn ${i18n.language === 'en' ? 'active' : ''}`}
-                onClick={() => handleLanguageChange('en')}
-              >
-                EN
-              </button>
-            </div>
+            <button
+              className={`lang-btn ${i18n.language === 'en' ? 'active' : ''}`}
+              onClick={() => handleLanguageChange('en')}
+            >
+              EN
+            </button>
           </div>
         </div>
+        
+        <Link to="/" className="nav-logo" onClick={closeMenu} aria-label="HONOMI home">
+          <img src={logo} alt="HONOMI" className="nav-logo-img" />
+        </Link>
       </div>
     </nav>
   )
